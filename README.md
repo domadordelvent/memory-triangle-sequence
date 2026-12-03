@@ -99,6 +99,22 @@ These checks cover gameplay, automatic transitions, duplicate-input protection, 
 
 Godot caches, exported builds, local recordings, and temporary files are excluded from Git. The tracked `.gd.uid` files preserve Godot resource identifiers.
 
+## Odoo Integration
+
+Play inside [Cognitive Games for Odoo 18 Community](https://github.com/domadordelvent/odoo-cognitive-games) from **Cognitive Games → Play**. Completed sessions sync to the signed-in account and appear in **Results** and **Statistics**.
+
+![Game running inside Cognitive Games Play](docs/odoo/play.png)
+
+*Play shows the original game running inside Odoo 18 Community.*
+
+![Odoo Results showing fictional game sessions](docs/odoo/results.png)
+
+*Results lists fictional sessions and the metrics recorded by the game.*
+
+![Odoo Statistics showing score and average accuracy over time](docs/odoo/statistics.png)
+
+*Statistics shows the native charts for score and average accuracy side by side.*
+
 ## License
 
 Released under the [MIT License](LICENSE). Copyright (c) 2026 Jordi Prim.
