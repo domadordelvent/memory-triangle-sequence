@@ -1,8 +1,31 @@
 # Memory Triangle Sequence
 
-A visual memory game with triangle sequences and a quick arithmetic challenge, built with **Godot 4** and **GDScript**. Memorize the colors, solve an addition problem, and pick the original sequence.
+**v1.0.0 · Godot 4.7.2 · GDScript · MIT**
 
-![Memory Triangle Sequence gameplay](docs/screenshot.png)
+Memorize a color sequence, solve an addition problem and recognize the sequence among four alternatives. A three-stage indicator tracks each round.
+
+| Start screen | Exercise |
+| --- | --- |
+| ![Memory Triangle Sequence start screen](screenshots/cover.png) | ![Memory Triangle Sequence exercise](screenshots/exercise.png) |
+
+This exercise is part of a modular cognitive training platform. It runs independently and integrates with [Cognitive Games for Odoo 18](https://github.com/domadordelvent/odoo-cognitive-games). It is not a clinical diagnostic instrument. No claim of clinical efficacy is made.
+
+## Quick start
+
+Import `project.godot` in Godot 4.7.2 and press **F5**. For a fresh checkout from a terminal, run the following commands in the repository root.
+
+```sh
+godot --headless --editor --import
+godot --path .
+```
+
+## Odoo integration
+
+Open **Cognitive Games → Play** in [18.0.8.0.0](https://github.com/domadordelvent/odoo-cognitive-games/releases/tag/18.0.8.0.0). The bundled Web export queues completed sessions for the signed-in user. **Results** retains the original JSON and **Statistics** supports longitudinal review. Retries reuse the session ID to prevent duplicates.
+
+![Memory Triangle Sequence running in Odoo](screenshots/odoo.png)
+
+Desktop sessions are written to `user://cognitive-results/memory-triangle-sequence/`. Set `COGNITIVE_RESULTS_DIR` to change the parent directory.
 
 ## Main Features
 
@@ -13,10 +36,6 @@ A visual memory game with triangle sequences and a quick arithmetic challenge, b
 - A persistent **Top 3 High Scores** leaderboard with player names.
 - Short synthesized sounds for correct and wrong answers, with **Mute/Unmute** on both screens.
 - A resizable interface using Godot's Compatibility renderer.
-
-## Video Demonstration
-
-[Watch Memory Triangle Sequence on YouTube](https://youtu.be/_CsHtGYiDSA)
 
 ## Installation and Running
 
@@ -86,35 +105,6 @@ godot --headless --path . --script tests/high_scores.gd
 
 These checks cover gameplay, automatic transitions, duplicate-input protection, difficulty progression and timing limits, feedback playback and muting, responsive layouts, and leaderboard ranking and persistence across a fresh Godot process. Tests avoid overwriting player high scores. Headless audio tests use Godot's dummy driver; run the game normally to hear the effects.
 
-## Project Structure
-
-- `project.godot`: project settings and main scene.
-- `triangles.tscn` / `triangles.gd`: memorization, recall, results, and leaderboard interface.
-- `math.tscn` / `math.gd`: arithmetic challenge.
-- `flow.gd`: shared game state, scoring, difficulty, and round transitions.
-- `high_scores.gd`: local leaderboard storage and ranking.
-- `feedback_audio.gd` / `mute_button.gd`: synthesized effects and synchronized mute controls.
-- `triangle_strip.gd` / `visuals.gd`: triangle drawing and interface theme.
-- `tests/`: automated Godot checks.
-
-Godot caches, exported builds, local recordings, and temporary files are excluded from Git. The tracked `.gd.uid` files preserve Godot resource identifiers.
-
-## Odoo Integration
-
-Play inside [Cognitive Games for Odoo 18 Community](https://github.com/domadordelvent/odoo-cognitive-games) from **Cognitive Games → Play**. Completed sessions sync to the signed-in account and appear in **Results** and **Statistics**.
-
-![Game running inside Cognitive Games Play](docs/odoo/play.png)
-
-*Play shows the original game running inside Odoo 18 Community.*
-
-![Odoo Results showing fictional game sessions](docs/odoo/results.png)
-
-*Results lists fictional sessions and the metrics recorded by the game.*
-
-![Odoo Statistics showing score and average accuracy over time](docs/odoo/statistics.png)
-
-*Statistics shows the native charts for score and average accuracy side by side.*
-
 ## License
 
-Released under the [MIT License](LICENSE). Copyright (c) 2026 Jordi Prim.
+The game is released under the [MIT License](LICENSE). DejaVu Sans retains its [font license](presentation/LICENSE.txt). See the [Godot license and third-party notices](https://godotengine.org/license/).

@@ -6,6 +6,13 @@ const Visuals = preload("res://visuals.gd")
 
 func _ready() -> void:
 	Visuals.apply(self)
+	%Submit.icon = preload("res://presentation/check.svg")
+	preload("res://play/phases.gd").show_step($Center/Content,1)
+	var kit = preload("res://play/kit.gd")
+	%Question.custom_minimum_size.y = 144
+	%Question.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	%Question.add_theme_stylebox_override("normal",kit.box(kit.PANEL,kit.LINE,20,6))
+	%Submit.add_theme_stylebox_override("normal",kit.box(Color("22504e"),Color("548d83")))
 	%Submit.pressed.connect(_submit)
 	%FinishGame.pressed.connect(Flow.finish_game)
 	answer.text_submitted.connect(func(_text: String): _submit())
@@ -27,7 +34,7 @@ func _submit() -> void:
 		answer.editable = false
 	else:
 		FeedbackAudio.play_wrong()
+		preload("res://play/kit.gd").feedback(feedback,false)
 		feedback.text = "Not quite. Try again." if answer.text.strip_edges().is_valid_int() else "Enter a whole number, then press Enter."
-		feedback.modulate = Color("f19baa")
 		answer.grab_focus()
 		answer.select_all()

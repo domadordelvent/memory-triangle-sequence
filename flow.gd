@@ -1,5 +1,8 @@
 extends Node
 ## The two scenes share round state through this lightweight autoload.
+const Results = preload("res://session_results.gd")
+var results := Results.new("memory-triangle-sequence")
+
 const HighScores = preload("res://high_scores.gd")
 enum Stage { MENU, MEMORIZE, MATH, RECALL, RESULT, ENDED }
 const INITIAL_SEQUENCE_LENGTH := 2
@@ -35,6 +38,7 @@ func start_round() -> bool:
 	if pending_score > 0 or (stage != Stage.MENU and stage != Stage.RESULT):
 		return false
 	if stage == Stage.MENU:
+		results.reset()
 		score = 0
 		round_number = 0
 		sequence_length = INITIAL_SEQUENCE_LENGTH
@@ -110,6 +114,7 @@ func choose(index: int) -> bool:
 		return false
 	stage = Stage.RESULT
 	var correct: bool = options[index] == original
+	results.round_finished(correct)
 	if correct:
 		score += 10
 		consecutive_successes += 1
@@ -124,6 +129,7 @@ func choose(index: int) -> bool:
 func finish_game() -> bool:
 	if stage == Stage.MENU or stage == Stage.ENDED:
 		return false
+	export_session()
 	pending_score = score if high_scores.qualifies(score) else 0
 	stage = Stage.ENDED
 	get_tree().change_scene_to_file("res://triangles.tscn")
@@ -141,3 +147,13 @@ func submit_high_score(player_name: String) -> Error:
 
 func skip_high_score() -> void:
 	pending_score = 0
+
+
+func export_session() -> bool:
+	return results.finish_memory(score, {"round_number": round_number, "sequence_length": sequence_length,
+		"consecutive_successes": consecutive_successes, "difficulty_level": difficulty_level, "display_time": display_time})
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		export_session()
